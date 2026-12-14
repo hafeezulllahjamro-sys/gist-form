@@ -6,10 +6,15 @@ const SESSION_SECONDS = 8 * 60 * 60;
 function configuration() {
   const username = process.env.ADMIN_USERNAME?.trim();
   const password = process.env.ADMIN_PASSWORD ?? '';
-  const secret = process.env.ADMIN_SESSION_SECRET ?? '';
-  if (!username || !password || secret.length < 32) {
+  if (!username || !password) {
     throw new Error('Admin login environment variables are missing or invalid');
   }
+  const configuredSecret = process.env.ADMIN_SESSION_SECRET ?? '';
+  // Use the dedicated signing secret when provided; otherwise derive a
+  // signing key from the private admin credentials so login still works.
+  const secret = configuredSecret.length >= 32
+    ? configuredSecret
+    : createHmac('sha256', 'gist-admin-session-key').update(`${username}\u0000${password}`).digest('hex');
   return { username, password, secret };
 }
 
