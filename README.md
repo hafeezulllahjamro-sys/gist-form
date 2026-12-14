@@ -39,7 +39,7 @@ Set these in **Netlify → Project configuration → Environment variables**:
 | VITE_EASYPAISA_ACCOUNT_NUMBER | Public Easypaisa number shown to candidates |
 | ADMIN_USERNAME | Private dashboard username |
 | ADMIN_PASSWORD | Private dashboard password |
-| ADMIN_SESSION_SECRET | At least 32 random characters used to sign sessions |
+| ADMIN_SESSION_SECRET | Optional: at least 32 random characters used to sign sessions (a key derived from the admin credentials is used when unset) |
 
 The two VITE_ variables are intentionally public. Keep every ADMIN_ variable
 private. Generate the session secret with: openssl rand -hex 32
